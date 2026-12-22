@@ -1,0 +1,16 @@
+// Top-level build file — PDV M.E Mobile (c.rsoftware)
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.application:8.2.2")
+    }
+}
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
