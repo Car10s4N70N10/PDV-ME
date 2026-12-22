@@ -148,15 +148,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .menu-item .s{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 /* CR Ads (versao gratis) / Prime sem anuncio */
 #crAds{display:none}
-body.ads-on{padding-bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.ads-on{padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.ads-on #crAds{display:block;position:fixed;left:0;right:0;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:49;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(6,38,94,.06)}
-.crads-in{max-width:1180px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;gap:10px;min-height:58px}
-.crads-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.crads-main img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
-.crads-tag{display:block;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.crads-title{display:block;font-weight:800;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crads-text{display:block;font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crads-prime{flex:none;height:44px;min-height:44px;padding:0 14px;border-radius:var(--radius);border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:800;font-size:12.5px}
+.crads-in{max-width:1180px;margin:0 auto;padding:6px 0 4px}
+.crads-head{display:flex;align-items:center;gap:10px;padding:0 14px}
+.crads-tag{flex:1;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.crads-prime{flex:none;height:32px;min-height:32px;padding:0 12px;border-radius:var(--radius);border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:800;font-size:12px}
+.crads-fileira{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.crads-fileira::-webkit-scrollbar{display:none}
+.crads-card{flex:0 0 104px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-decoration:none;color:inherit}
+.crads-card img{width:40px;height:40px;border-radius:11px;object-fit:cover;background:#fff}
+.crads-card .nm{font-size:12.5px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+.crads-card .mt{font-size:11px;color:var(--muted);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.crads-card .bt{margin-top:auto;font-size:11.5px;font-weight:800;color:var(--blue);border:1.5px solid var(--blue);border-radius:999px;padding:3px 11px}
 /* bottom nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -183,6 +187,9 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surf
 .notice{border-radius:var(--r);padding:13px 15px;font-size:13.5px;margin-bottom:14px;border:1px solid var(--line);background:var(--surface2)}
 .notice.warn{background:var(--warnbg);border-color:var(--warn)}
 .notice.ok{background:var(--okbg)}
+.update-banner{border:1.5px solid var(--blue);background:var(--chip);border-radius:var(--r);padding:14px 15px;margin-bottom:14px}
+.update-banner h2{font-size:15px;font-weight:800;margin-bottom:5px}
+.update-banner p{margin:0 0 11px;color:var(--muted);font-size:13.5px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
 .kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 details.card summary{font-weight:700;cursor:pointer;min-height:var(--btn-h);display:flex;align-items:center}
@@ -366,7 +373,14 @@ function scrLicenca(){ var paid=isPaid(); var pend=S.license.pendente;
    +'<dt>Grátis</dt><dd>Venda, estoque, caixa, financeiro básico e cadastros, com anúncios discretos do CR Ads</dd>'
    +'<dt>Prime</dt><dd>Sem anúncios + crediário, relatórios completos, etiquetas, consignação, comissões/colaboradores, backup automático e multiusuário</dd>'
    +'<dt>Preço</dt><dd>R$ 10,00 por 30 dias, no Pix (Asaas). Renovando antes de vencer, os 30 dias somam na validade atual</dd>'
-   +'<dt>Licença</dt><dd>Fica neste aparelho, sem precisar de conta. Trocar de aparelho pede uma nova assinatura</dd></dl></section>';
+   +'<dt>Licença</dt><dd>Fica neste aparelho, sem precisar de conta. Trocar de aparelho pede uma nova assinatura</dd>'
+   +'<dt>Atualização</dt><dd>Instalar a nova versão por cima mantém seus dados e o plano Prime. Não desinstale: desinstalar apaga os dados e o plano deste aparelho</dd></dl></section>'
+   +'<section class="card" style="margin-bottom:14px"><h2>Atualização do aplicativo</h2>'
+   +'<p style="color:var(--muted);margin-top:0">Versão instalada: '+APP_VERSION+'. Quando sair uma versão nova, o aviso aparece aqui dentro do aplicativo e na lojinha. Baixe e instale por cima desta versão, sem desinstalar, para manter dados e plano Prime.</p>'
+   +'<div class="grid" style="gap:10px"><button type="button" class="btn primary big" data-action="checkUpdate">Verificar atualização</button>'
+   +(updateInfo?'<a class="btn big" href="'+esc(updateInfo.url)+'" target="_blank" rel="noopener">Baixar versão '+esc(updateInfo.version)+'</a>':'')
+   +'<a class="btn big" href="'+UPDATE_LOJA+'" target="_blank" rel="noopener">Abrir a lojinha</a></div>'
+   +(updateMsg?'<p style="margin-bottom:0"><b>'+esc(updateMsg)+'</b></p>':'')+'</section>';
   if(pend&&pend.pixCopiaECola){
     html+='<section class="card" style="margin-bottom:14px"><h2>Pague com Pix — R$ 10,00</h2>'
      +'<p style="color:var(--muted);margin-top:0">Copie o código, cole no app do seu banco (Pix copia e cola) e pague. Quando o Asaas confirmar, o Prime libera sozinho aqui.</p>'
@@ -406,20 +420,40 @@ var CRADS_URL="https://tuga-banco.crsoftware.workers.dev/cr-ads/ativos?canal=app
 var crAdsList=[], crAdsIdx=0, crAdsTimer=null;
 function crAdsSafeUrl(u){ u=String(u==null?"":u).trim(); return /^https:\/\//i.test(u)?u:""; }
 function crAdsHouse(){ return {id:"casa",title:"Anuncie sua empresa",text:"Sua marca aqui pelo CR Ads",imageUrl:"",link:"https://crsoftwarenews.com.br/anuncie.html"}; }
+var CRADS_APPS=[
+ {slug:"organiza-facil",nome:"Organiza Fácil",icone:"icone-organiza-facil.png"},
+ {slug:"comanda-prazo",nome:"Comanda Prazo",icone:"icone-comanda-prazo.png"},
+ {slug:"cidade-em-movimento",nome:"Cidade em Movimento",icone:"icone-cidade-em-movimento.png"},
+ {slug:"crsoftware-new",nome:"c.rsoftware Notícias",icone:"icone-crsoftware-new.png"},
+ {slug:"tuga",nome:"Tuga",icone:"avatar-tuga-ursinho.jpg"},
+ {slug:"calculadora-cr",nome:"Calculadora C.R",icone:"icone-calculadora-cr.png"},
+ {slug:"frases-cr",nome:"Frases C.R",icone:"icone-frases-cr.png"},
+ {slug:"controle-universal",nome:"CR Controle Universal",icone:"icone-controle-universal.png"},
+ {slug:"cr-tiro-3d",nome:"CR Tiro 3D",icone:"icone-cr-tiro.png"}
+];
+function crAdsCard(link,img,nome,meta,btn){
+  var inner=(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove()">':"")
+   +'<span class="nm">'+esc(nome)+'</span><span class="mt">'+esc(meta)+'</span><span class="bt">'+esc(btn)+'</span>';
+  return link?'<a class="crads-card" href="'+esc(link)+'" target="_blank" rel="noopener">'+inner+'</a>'
+             :'<span class="crads-card">'+inner+'</span>';
+}
 function renderCrAds(){
   var box=document.getElementById("crAds"); if(!box)return;
   if(isPaid()){ document.body.classList.remove("ads-on"); box.innerHTML=""; return; }
-  var list=crAdsList.length?crAdsList:[crAdsHouse()];
-  var a=list[crAdsIdx%list.length];
-  var img=crAdsSafeUrl(a.imageUrl), link=crAdsSafeUrl(a.link);
-  var inner=(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove()">':"")
-    +'<span style="min-width:0"><span class="crads-tag">Publicidade · CR Ads</span>'
-    +'<span class="crads-title">'+esc(a.title)+'</span>'
-    +(a.text?'<span class="crads-text">'+esc(a.text)+'</span>':"")+'</span>';
-  box.innerHTML='<div class="crads-in">'
-    +(link?'<a class="crads-main" href="'+esc(link)+'" target="_blank" rel="noopener">'+inner+'</a>'
-          :'<span class="crads-main">'+inner+'</span>')
-    +'<button type="button" class="crads-prime" data-go="licenca">Prime: sem anúncios</button></div>';
+  var cards="";
+  crAdsList.forEach(function(a){
+    cards+=crAdsCard(crAdsSafeUrl(a.link),crAdsSafeUrl(a.imageUrl),a.title,a.text||"Anúncio CR Ads","Ver");
+  });
+  CRADS_APPS.forEach(function(app){
+    cards+=crAdsCard("https://crsoftwarenews.com.br/apps.html#app-"+app.slug,
+      "https://crsoftwarenews.com.br/"+app.icone,app.nome,"Grátis · lojinha","Ver");
+  });
+  var house=crAdsHouse();
+  cards+=crAdsCard(house.link,"",house.title,house.text,"Anunciar");
+  box.innerHTML='<div class="crads-in"><div class="crads-head">'
+    +'<span class="crads-tag">Publicidade · CR Ads · Apps da CR App Store</span>'
+    +'<button type="button" class="crads-prime" data-go="licenca">Prime: sem anúncios</button></div>'
+    +'<div class="crads-fileira" id="crAdsFileira">'+cards+'</div></div>';
   document.body.classList.add("ads-on");
 }
 function loadCrAds(){
@@ -436,7 +470,45 @@ function loadCrAds(){
      crAdsIdx=0; renderCrAds();
    }).catch(function(){ /* sem rede: fica o anuncio da casa, venda nao para */ });
   if(crAdsTimer)clearInterval(crAdsTimer);
-  crAdsTimer=setInterval(function(){ if(!isPaid()&&crAdsList.length>1){crAdsIdx++;renderCrAds();} },12000);
+  crAdsTimer=setInterval(function(){ if(isPaid())return; var f=document.getElementById("crAdsFileira"); if(!f)return;
+    var max=f.scrollWidth-f.clientWidth; if(max<=0)return;
+    f.scrollLeft=(f.scrollLeft+112>=max)?0:f.scrollLeft+112; },4000);
+}
+
+
+/* ============ atualização do aplicativo (aviso dentro do app) ============ */
+var APP_VERSION="1.5";
+var UPDATE_API="https://api.github.com/repos/Car10s4N70N10/PDV-ME/releases/latest";
+var UPDATE_LOJA="https://crsoftwarenews.com.br/apps.html";
+var updateInfo=null, updateMsg="";
+function cmpVer(a,b){ var x=String(a).replace(/^v/i,"").split("."),y=String(b).replace(/^v/i,"").split(".");
+  for(var i=0;i<Math.max(x.length,y.length);i++){ var d=(parseInt(x[i],10)||0)-(parseInt(y[i],10)||0); if(d)return d; } return 0; }
+function updateDismissed(v){ try{return localStorage.getItem("pdv-me-update-dismissed")===v;}catch(e){return false;} }
+function updateBannerHTML(){
+  if(!updateInfo||updateDismissed(updateInfo.version))return "";
+  return '<section class="update-banner" role="status"><h2>Nova versão disponível: '+esc(updateInfo.version)+'</h2>'
+   +'<p>Você está na versão '+APP_VERSION+'. Toque em baixar e instale por cima desta versão: seus dados e o plano Prime continuam. Não desinstale o aplicativo, pois desinstalar apaga os dados e o plano deste aparelho.</p>'
+   +'<div class="row"><a class="btn primary" href="'+esc(updateInfo.url)+'" target="_blank" rel="noopener">Baixar nova versão</a>'
+   +'<button type="button" class="btn" data-action="updateLater">Agora não</button></div></section>';
+}
+function verificarAtualizacao(manual){
+  if(!window.fetch){ if(manual){updateMsg="Sem conexão para verificar agora.";render();} return Promise.resolve(false); }
+  if(manual){updateMsg="Verificando se há nova versão…";render();}
+  return fetch(UPDATE_API,{cache:"no-store",headers:{Accept:"application/vnd.github+json"}})
+   .then(function(r){ if(!r.ok)throw new Error(r.status); return r.json(); })
+   .then(function(d){
+     var tag=String((d&&d.tag_name)||"").replace(/^v/i,"");
+     var asset=(d&&Array.isArray(d.assets))?d.assets.filter(function(a){return /\.apk$/i.test(a.name||"")&&/^https:\/\/github\.com\/Car10s4N70N10\/PDV-ME\/releases\/download\//.test(a.browser_download_url||"");})[0]:null;
+     if(tag&&asset&&cmpVer(tag,APP_VERSION)>0){
+       updateInfo={version:tag,url:asset.browser_download_url};
+       try{localStorage.removeItem("pdv-me-update-dismissed");}catch(e){}
+       updateMsg="Nova versão "+tag+" disponível. Baixe e instale por cima, sem desinstalar.";
+     }else{
+       updateInfo=null;
+       updateMsg="Você já está na versão mais recente ("+APP_VERSION+").";
+     }
+     render(); return !!updateInfo;
+   }).catch(function(){ if(manual){updateMsg="Não foi possível verificar agora. Confira a internet e tente de novo.";render();} return false; });
 }
 
 /* ============ util ============ */
@@ -1190,10 +1262,11 @@ function scrSobre(){
     +'<section class="card"><dl class="kv">'
     +'<dt>Produto</dt><dd>PDV M.E Mobile</dd>'
     +'<dt>Empresa</dt><dd>C.RSoftware</dd>'
-    +'<dt>Versão</dt><dd>Mobile 1.3 — dados no aparelho</dd>'
+    +'<dt>Versão</dt><dd>Mobile '+APP_VERSION+' — dados no aparelho</dd>'
     +'<dt>Dados</dt><dd>Salvos neste aparelho, com backup JSON exportável</dd>'
     +'<dt>Servidor</dt><dd>Só para licença/pagamento; dados da loja ficam no aparelho</dd>'
     +'<dt>Licença</dt><dd>Grátis: venda/estoque/caixa com anúncios CR Ads. Prime R$ 10,00/30 dias via Pix Asaas: sem anúncios e libera o resto</dd></dl>'
+    +'<p style="color:var(--muted)"><b>Atualização:</b> instale a nova versão por cima para manter dados e plano Prime. Não desinstale o aplicativo: desinstalar apaga os dados e o plano deste aparelho.</p>'
     +'<p style="color:var(--muted)">Reúne as funções do PDV desktop — venda, estoque, caixa, financeiro e cadastros — e do painel administrativo de colaboradores, comissões e links de indicação.</p>'
     +'</section>';
 }
@@ -1239,7 +1312,7 @@ function render(){
   else if(s==="sobre")html=scrSobre();
   else if(s.indexOf("reg:")===0)html=scrReg(s.slice(4));
   else html=scrVenda();
-  document.getElementById("app").innerHTML=html;
+  document.getElementById("app").innerHTML=updateBannerHTML()+html;
   renderCrAds();
 }
 function rerenderKeepScroll(){ var y=window.scrollY; render(); window.scrollTo(0,y); }
@@ -1438,6 +1511,8 @@ function actions(a){
       lastSaleId:null,estoqueFiltro:"todos",calc:"",license:keepLicense};
     log("Dados reiniciados"); toast("Dados apagados. Começando de novo."); render(); window.scrollTo(0,0);
   }
+  else if(a==="checkUpdate"){ verificarAtualizacao(true); }
+  else if(a==="updateLater"&&updateInfo){ try{localStorage.setItem("pdv-me-update-dismissed",updateInfo.version);}catch(e){} render(); }
   else if(a==="pagarPrime"){ pagarPrime(); }
   else if(a==="copiarPix"){ var pend=S.license.pendente;
     if(pend&&pend.pixCopiaECola&&navigator.clipboard&&navigator.clipboard.writeText){
@@ -1588,6 +1663,7 @@ garantirCarteiraHash();
 render();
 loadCrAds();
 conferirLicencaServidor().then(function(){ if(S.license.pendente)iniciarPollPrime(); });
+verificarAtualizacao(false);
 </script>
 <script>
 /* Ponte Android: download de texto (backup/CSV/comprovante/etiquetas) e copiar.

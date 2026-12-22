@@ -20,8 +20,16 @@ Ponto de venda da **c.rsoftware** para celular e tablet Android.
 - `app/src/main/java/br/com/crsoftware/pdvme/MainActivity.java` —
   aplicativo Android (WebView) com salvar em Downloads, importar backup
   e copiar texto.
-- Pacote: `br.com.crsoftware.pdvme` · versão 1.3 (código 4) ·
+- Pacote: `br.com.crsoftware.pdvme` · versão 1.5 (código 6) ·
   Android 7.0 ou mais novo.
+
+## Atualização e plano
+
+Quando sair uma versão nova, o aviso aparece dentro do aplicativo
+(tela Licença → Atualização do aplicativo) e na lojinha. Baixe e
+instale **por cima** da versão instalada: os dados e o plano Prime
+continuam. **Não desinstale** o aplicativo: desinstalar apaga os
+dados e o plano deste aparelho.
 
 ## Download
 
