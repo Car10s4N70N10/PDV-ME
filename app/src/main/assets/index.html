@@ -477,7 +477,7 @@ function loadCrAds(){
 
 
 /* ============ atualização do aplicativo (aviso dentro do app) ============ */
-var APP_VERSION="1.5";
+var APP_VERSION="1.6";
 var UPDATE_API="https://api.github.com/repos/Car10s4N70N10/PDV-ME/releases/latest";
 var UPDATE_LOJA="https://crsoftwarenews.com.br/apps.html";
 var updateInfo=null, updateMsg="";
@@ -611,7 +611,33 @@ function renderChrome(){
     return '<button type="button" class="tab'+(cur===t[0]?" on":"")+'" data-go="'+t[0]+'"><span class="bar"></span>'+ICONS[t[0]]+t[1]+'</button>';
   }).join("");
 }
-function go(screen){ S.screen=screen; render(); window.scrollTo(0,0); }
+/* Pilha de navegação interna: o botão Voltar do aparelho retorna à
+   tela/aba anterior em vez de sair do aplicativo. Só sai na tela
+   inicial (Venda) sem histórico. */
+var navStack=[];
+function go(screen){
+  if(!screen)return;
+  if(screen!==S.screen){
+    navStack.push(S.screen);
+    if(navStack.length>50)navStack.shift();
+    S.screen=screen;
+  }
+  render(); window.scrollTo(0,0);
+}
+window.pdvBack=function(){
+  while(navStack.length){
+    var prev=navStack.pop();
+    if(prev&&prev!==S.screen){
+      S.screen=prev; render(); window.scrollTo(0,0);
+      return true;
+    }
+  }
+  if(S.screen!=="venda"){
+    S.screen="venda"; render(); window.scrollTo(0,0);
+    return true;
+  }
+  return false;
+};
 
 /* ============ VENDA ============ */
 function productCards(q){

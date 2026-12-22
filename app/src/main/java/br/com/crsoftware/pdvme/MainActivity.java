@@ -121,11 +121,26 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        // A navegação entre abas/telas acontece dentro da página (sem
+        // trocar de URL), então o histórico do WebView fica vazio.
+        // Pergunta à página: se ela voltou à tela anterior, não sai;
+        // só fecha o aplicativo na tela inicial sem histórico.
+        webView.evaluateJavascript(
+                "(function(){try{return !!(window.pdvBack&&window.pdvBack());}"
+                        + "catch(e){return false;}})()",
+                value -> {
+                    if (!"true".equals(value)) {
+                        if (webView != null && webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            finish();
+                        }
+                    }
+                });
     }
 
     @Override
